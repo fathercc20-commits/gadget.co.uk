@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sam's Electronics - UK</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system;
+            margin: 0;
+            padding: 0;
+            background: #0f0f1a;
+            color: white;
+        }
+        
+        /* Free Shipping Banner */
+        .banner {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            text-align: center;
+            padding: 12px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        
+        .product {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 15px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+        
+        .product:active {
+            transform: scale(0.98);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .product-name {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .price {
+            color: #00ff88;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .availability {
+            color: #ffaa00;
+            font-size: 0.7em;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            border: none;
+            padding: 10px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            background: #00ff88;
+            color: #0f0f1a;
+            margin-top: 5px;
+        }
+        
+        button:active {
+            opacity: 0.7;
+        }
+        
+        /* Email Signup Section */
+        .signup-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 40px 0 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .signup-section h3 {
+            margin: 0 0 10px;
+            font-size: 1.4em;
+        }
+        
+        .signup-section p {
+            opacity: 0.7;
+            font-size: 0.85em;
+            margin-bottom: 20px;
+        }
+        
+        .email-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.9em;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            outline: none;
+        }
+        
+        .email-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .signup-btn {
+            background: #ff6b6b;
+            color: white;
+            width: auto;
+            padding: 14px 25px;
+            margin: 0;
+        }
+        
+        .signup-message {
+            margin-top: 15px;
+            font-size: 0.85em;
+            display: none;
+        }
+        
+        .signup-message.show {
+            display: block;
+        }
+        
+        /* Hidden Admin Button - Only You Will Notice */
+        .admin-btn {
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0.3;
+        }
+        
+        .admin-btn button {
+            background: none;
+            border: 1px solid #333;
+            color: #666;
+            font-size: 10px;
+            width: auto;
+            padding: 5px 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 11px;
+            opacity: 0.5;
+            padding-bottom: 20px;
+        }
+        
+        @media (max-width: 500px) {
+            .products-grid {
+                gap: 12px;
+            }
+            .product-img {
+                height: 130px;
+            }
+            .email-group {
+                flex-direction: column;
+            }
+            .signup-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">
+        🚚 Free UK Shipping on All iPhones
+    </div>
+
+    <div class="container">
+        <h1>📱 Sam's Electronics</h1>
+        <div class="subtitle">Premium iPhones — UK Only</div>
+        
+        <div class="products-grid">
+            
+            <!-- Product 1: iPhone 17 -->
+            <div class="product">
+                <img class="product-img" src="17 simple.JPG">
+                <div class="product-name">iPhone 17</div>
+                <div class="price">£799</div>
+                <div class="availability">✅ Prebooking</div>
+                <button onclick="alert('iPhone 17 added to prebook list!')">📦 Prebook</button>
+            </div>
+            
+            <!-- Product 2: iPhone 17 Air -->
+            <div class="product">
+                <div class="badge">💨 Lightest</div>
+                <img class="product-img" src="17 air.JPG">
+                <div class="product-name">iPhone 17 Air</div>
+                <div class="price">£899</div>
+                <div class="availability">✅ Prebooking</div>
+                <button onclick="alert('iPhone 17 Air added to prebook list!')">📦 Prebook</button>
+            </div>
+            
+            <!-- Product 3: iPhone 17 Pro -->
+            <div class="product">
+                <div class="badge">🔥 Hot</div>
+                <img class="product-img" src="17 pro.JPG.JPG">
+                <div class="product-name">iPhone 17 Pro</div>
+                <div class="price">£1,099</div>
+                <div class="availability">✅ Prebooking</div>
+                <button onclick="alert('iPhone 17 Pro added to prebook list!')">📦 Prebook</button>
+            </div>
+            
+            <!-- Product 4: iPhone 17 Pro Max -->
+            <div class="product">
+                <div class="badge">👑 King</div>
+                <img class="product-img" src="17 max.jpg">
+                <div class="product-name">iPhone 17 Pro Max</div>
+                <div class="price">£1,249</div>
+                <div class="availability">✅ Prebooking</div>
+                <button onclick="alert('iPhone 17 Pro Max added to prebook list!')">📦 Prebook</button>
+            </div>
+        </div>
+        
+        <!-- Email Signup Section -->
+        <div class="signup-section">
+            <h3>📧 Get Launch Updates</h3>
+            <p>Be the first to know when iPhones are available — exclusive discounts for subscribers!</p>
+            <div class="email-group">
+                <input type="email" class="email-input" id="customerEmail" placeholder="Enter your email address">
+                <button class="signup-btn" onclick="saveEmail()">📬 Notify Me</button>
+            </div>
+            <div id="signupMessage" class="signup-message"></div>
+        </div>
+        
+        <!-- Hidden Admin Button - Only YOU can see subscribers -->
+        <div class="admin-btn">
+            <button onclick="showAdminPanel()">🔒 Admin</button>
+        </div>
+        
+        <div class="footer">
+            © 2026 Sam's Electronics — UK Only<br>
+            Secure Checkout • 14 Day Returns
+        </div>
+    </div>
+    
+    <script>
+        function saveEmail() {
+            let email = document.getElementById('customerEmail').value;
+            let messageDiv = document.getElementById('signupMessage');
+            
+            if (email === "") {
+                messageDiv.textContent = "❌ Please enter your email address";
+                messageDiv.style.color = "#ff6b6b";
+                messageDiv.classList.add('show');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                messageDiv.textContent = "❌ Please enter a valid email address";
+                messageDiv.style.color = "#ff6b6b";
+                messageDiv.classList.add('show');
+                return;
+            }
+            
+            // Save email to localStorage
+            let emails = localStorage.getItem('sam_emails');
+            if (emails) {
+                emails = JSON.parse(emails);
+            } else {
+                emails = [];
+            }
+            
+            // Check if email already exists
+            if (emails.includes(email)) {
+                messageDiv.textContent = "✅ You're already subscribed!";
+                messageDiv.style.color = "#00ff88";
+            } else {
+                emails.push(email);
+                localStorage.setItem('sam_emails', JSON.stringify(emails));
+                messageDiv.textContent = "🎉 Thanks! You'll receive launch updates. Check your inbox!";
+                messageDiv.style.color = "#00ff88";
+                document.getElementById('customerEmail').value = "";
+            }
+            
+            messageDiv.classList.add('show');
+            
+            setTimeout(function() {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Hidden Admin Function - Only YOU can access with code: SAM2026
+        function showAdminPanel() {
+            let password = prompt("Enter admin code:");
+            if (password === "Abdulhadi5555$") {
+                let emails = localStorage.getItem('sam_emails');
+                if (emails) {
+                    emails = JSON.parse(emails);
+                    if (emails.length === 0) {
+                        alert("📧 No subscribers yet.");
+                    } else {
+                        alert("📧 Subscribers (" + emails.length + "):\n\n" + emails.join("\n"));
+                    }
+                } else {
+                    alert("📧 No subscribers yet.");
+                }
+            } else if (password !== null) {
+                alert("❌ Wrong code. Access denied.");
+            }
+        }
+    </script>
+</body>
+</html>
